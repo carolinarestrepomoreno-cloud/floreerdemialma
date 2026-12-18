@@ -12,7 +12,7 @@
 <div class="wrap">
 <nav class="nav">
 <span class="brand">Florecer de mi Alma 🌷</span>
-<a class="btn" href="https://pay.hotmart.com/A109036820W">Comprar · US$7</a>
+<a class="btn" href="https://pay.hotmart.com/A109036820W?sck=web">Comprar · US$7</a>
 </nav>
 <div class="hero-grid">
 <div class="hero-copy">
@@ -20,7 +20,7 @@
 <h1>Regálate un momento de paz, creatividad y fe.</h1>
 <p class="lead">Ilustraciones delicadas, reflexiones y afirmaciones de fe para disfrutar una pausa y reconectar contigo misma y con Dios, a tu propio ritmo.</p>
 <p class="gift">Incluye el bono «Sanación Interior» sin costo adicional.</p>
-<a class="btn" href="https://pay.hotmart.com/A109036820W">QUIERO MI LIBRO POR US$7</a>
+<a class="btn" href="https://pay.hotmart.com/A109036820W?sck=web">QUIERO MI LIBRO POR US$7</a>
 <p class="small">Libro de 38 páginas + bono de 6 páginas · Ambos en PDF</p>
 </div>
 <div>
@@ -111,7 +111,7 @@
 <p>38 páginas en PDF, ilustraciones, afirmaciones y reflexiones de fe.</p>
 <p class="gift">Te llevas también «Sanación Interior» de regalo.</p>
 <div class="price">US$7</div>
-<a class="btn" href="https://pay.hotmart.com/A109036820W">SÍ, QUIERO MI LIBRO Y EL BONO</a>
+<a class="btn" href="https://pay.hotmart.com/A109036820W?sck=web">SÍ, QUIERO MI LIBRO Y EL BONO</a>
 <p class="small">El pago se realiza en Hotmart. Confirma el precio final y las condiciones allí.</p>
 </div>
 </div>
@@ -149,7 +149,7 @@
 <div class="wrap">
 <h2>Tu momento de calma también merece un espacio.</h2>
 <p>Unos minutos para respirar, colorear y disfrutar de un momento para ti.</p>
-<a class="btn" href="https://pay.hotmart.com/A109036820W">QUIERO FLORECER DE MI ALMA · US$7</a>
+<a class="btn" href="https://pay.hotmart.com/A109036820W?sck=web">QUIERO FLORECER DE MI ALMA · US$7</a>
 </div>
 </section>
 </main>
@@ -158,5 +158,30 @@
 <small>Producto digital de bienestar y reflexión; no sustituye atención profesional.</small>
 </div>
 </footer>
+<script>
+(() => {
+  const query = new URLSearchParams(location.search);
+  const tag = (query.get('utm_source') || query.get('sck') || '').toLowerCase();
+  const medium = (query.get('utm_medium') || '').toLowerCase();
+  const paid = ['gclid','wbraid','gbraid'].some(key => !!query.get(key)) || (tag === 'google' && ['cpc','ppc','paidsearch'].includes(medium));
+  const sources = new Map([['alma_sana','almasana'],['almasana','almasana'],['mujer_declara','mujerdeclara'],['mujerdeclara','mujerdeclara'],['google_ads','googleads'],['googleads','googleads'],['tiktok','tiktok'],['facebook','facebook'],['instagram','instagram'],['florecer','florecer'],['whatsapp','whatsapp'],['google','google']]);
+  let origin = paid ? 'googleads' : sources.get(tag);
+  if (!origin && document.referrer) {
+    try {
+      const host = new URL(document.referrer).hostname;
+      for (const domain of ['facebook.com','instagram.com','tiktok.com','google.com','google.com.co']) {
+        if (host === domain || host.endsWith('.'+domain)) { origin = domain.split('.')[0]; break; }
+      }
+    } catch {}
+  }
+  for (const a of document.querySelectorAll('a.btn')) {
+    const dest = new URL(a.href);
+    if (dest.origin === 'https://pay.hotmart.com' && dest.pathname === '/A109036820W') {
+      dest.searchParams.set('sck',origin || 'web');
+      a.href = dest.href;
+    }
+  }
+})();
+</script>
 </body>
 </html>
